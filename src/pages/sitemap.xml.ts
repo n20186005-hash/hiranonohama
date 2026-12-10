@@ -8,6 +8,8 @@ const paths = [
   '/diamond-fuji/',
   '/food/',
   '/nearby/',
+  '/nearby/nagaike-water-park/',
+  '/nearby/panorama-dai/',
   '/faq/',
   '/photo-card/',
   '/about/',
