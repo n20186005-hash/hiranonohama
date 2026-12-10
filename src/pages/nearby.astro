@@ -4,8 +4,12 @@ import PageHero from '@/components/PageHero.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
 import Notice from '@/components/Notice.astro';
 import { nearbySpots } from '@/data/content';
+import { nearbyGuides } from '@/data/nearby-guides';
 
 const detailLinks: Partial<Record<string, string>> = {
+  '山中湖交流プラザ きらら': '/nearby/kirara/',
+  '平野天満宮': '/nearby/hirano-tenmangu/',
+  '石割の湯': '/nearby/ishiwari-no-yu/',
   '明神山パノラマ台': '/nearby/panorama-dai/',
   '長池親水公園': '/nearby/nagaike-water-park/',
 };
@@ -28,6 +32,22 @@ const detailLinks: Partial<Record<string, string>> = {
           </div>
           <p class="text-sm leading-7 text-lake-600 md:border-l md:pl-6 hairline">{spot.time}</p>
         </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="site-shell pb-24 sm:pb-32" id="nearby-guides">
+    <SectionIntro eyebrow="DESTINATIONS" title="山中湖と忍野の周辺スポット" />
+    <div class="grid gap-8 md:grid-cols-3">
+      {[...new Set(nearbyGuides.map(({ area }) => area))].map((area) => (
+        <section>
+          <h3 class="mincho text-2xl">{area}</h3>
+          <ul class="mt-4 divide-y hairline border-y">
+            {nearbyGuides.filter((spot) => spot.area === area).map((spot) => (
+              <li><a class="block py-3 underline" href={`/nearby/${spot.slug}/`}>{spot.name}</a></li>
+            ))}
+          </ul>
+        </section>
       ))}
     </div>
   </section>

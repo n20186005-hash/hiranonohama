@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { DEFAULT_SITE_URL } from '@/config/site';
+import { nearbyGuides } from '@/data/nearby-guides';
 
 const paths = [
   '/',
@@ -8,8 +9,7 @@ const paths = [
   '/diamond-fuji/',
   '/food/',
   '/nearby/',
-  '/nearby/nagaike-water-park/',
-  '/nearby/panorama-dai/',
+  ...nearbyGuides.map(({ slug }) => `/nearby/${slug}/`),
   '/faq/',
   '/photo-card/',
   '/about/',

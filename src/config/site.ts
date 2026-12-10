@@ -11,9 +11,9 @@ export const MAPS_EMBED_SRC =
 // 注意：評価はページ上の表示のみとし、JSON-LD には含めない（Google ポリシー配慮）
 export const reviews = {
   rating: 4.6,
-  count: 2019,
+  count: 2135,
   bestRating: 5,
-  syncMonth: '2026年10月',
+  syncMonth: '2026年12月',
   source: 'Google マップ',
   mapsUrl: MAPS_SHARE_URL,
 } as const;

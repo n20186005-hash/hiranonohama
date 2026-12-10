@@ -1,85 +1,9 @@
 ---
 import BaseLayout from '@/components/BaseLayout.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
+import { nearbyGuides as spots } from '@/data/nearby-guides';
 
 export function getStaticPaths() {
-  const spots = [
-  {
-    "slug": "nagaike-water-park",
-    "name": "長池親水公園",
-    "lead": "山中湖の北岸から、水面越しに富士山の裾野まで見渡す。",
-    "description": "長池親水公園の富士山撮影、北岸への行き方、駐車場とダブルダイヤモンド富士の見頃を紹介。",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mount_Fuji_from_Nagaikeshinsui_Park.jpg/1280px-Mount_Fuji_from_Nagaikeshinsui_Park.jpg",
-    "alt": "長池親水公園から湖越しに眺める富士山",
-    "credit": "Alpsdake",
-    "photo": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Nagaikeshinsui_Park.jpg",
-    "address": "山梨県南都留郡山中湖村平野3222番地先",
-    "location": "長池親水公園 山梨県山中湖村",
-    "id": "ChIJLRS9JIhvGWARR3b3rhWS4nY",
-    "rating": "4.4 / 5（5,480件、2026年12月10日参照）",
-    "official": "https://lake-yamanakako.com/spot/10351",
-    "village": "https://www.vill.yamanakako.lg.jp/div/gikai/pdf/No44.pdf#page=8",
-    "access": "平野の浜から車で湖の北岸を長池方面へ。ナビの目的地は「長池親水公園」に設定します。バスを使う日は、北岸を通る便と帰りの時刻を先に確認してください。",
-    "parking": "湖畔に駐車場があります。料金と利用区画は入口の案内をご覧ください。",
-    "intro": "湖面に近い北岸の視点から、富士山と湖の広がりを一緒に楽しめます。平野の浜と同じ日に巡ると、岸の向きによって富士山の見え方が変わります。11月中旬と2月初旬は、観光協会が案内するダブルダイヤモンド富士の目安です。",
-    "steps": [
-      "駐車場から車道を離れ、湖岸を見渡せる場所へ。",
-      "富士山の稜線と湖面を見比べ、風の弱い日は反射を構図に入れる。",
-      "湖沿いの散策を終えたら、北岸をたどって平野方面へ戻る。"
-    ],
-    "faq": [
-      [
-        "逆さ富士を狙うなら？",
-        "風が弱く水面が穏やかな時間帯を選びます。朝の予定には雲と風の予報も組み込んでください。"
-      ],
-      [
-        "夕方にも撮影できますか？",
-        "11月中旬と2月初旬は、夕日とその反射を狙う時期の目安です。観光協会の案内で見頃を確認できます。"
-      ],
-      [
-        "平野の浜とどう組み合わせますか？",
-        "平野の浜で朝の湖岸を歩き、北岸を移動して長池で富士山の見え方を比べると、短時間でも二つの岸を楽しめます。"
-      ]
-    ]
-  },
-  {
-    "slug": "panorama-dai",
-    "name": "山中湖明神山パノラマ台",
-    "lead": "三国峠へ向かう高台で、山中湖の向こうに富士山を望む。",
-    "description": "明神山パノラマ台の展望、県道730号からのアクセス、有料駐車場、秋のススキ撮影を紹介。",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E5%8F%B0%E3%82%88%E3%82%8A%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%80%81%E5%B1%B1%E4%B8%AD%E6%B9%96%E3%82%92%E6%9C%9B%E3%82%80_Overlooking_Mount_Fuji%2C_Lake_Yamanaka_from_the_Panoramic_view_point_-_panoramio.jpg/1280px-%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E5%8F%B0%E3%82%88%E3%82%8A%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%80%81%E5%B1%B1%E4%B8%AD%E6%B9%96%E3%82%92%E6%9C%9B%E3%82%80_Overlooking_Mount_Fuji%2C_Lake_Yamanaka_from_the_Panoramic_view_point_-_panoramio.jpg",
-    "alt": "明神山パノラマ台から見下ろす山中湖と富士山",
-    "credit": "hideki higano（CC BY-SA 3.0）",
-    "photo": "https://commons.wikimedia.org/wiki/File:%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E5%8F%B0%E3%82%88%E3%82%8A%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%80%81%E5%B1%B1%E4%B8%AD%E6%B9%96%E3%82%92%E6%9C%9B%E3%82%80_Overlooking_Mount_Fuji%2C_Lake_Yamanaka_from_the_Panoramic_view_point_-_panoramio.jpg",
-    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "address": "山梨県南都留郡山中湖村平野",
-    "location": "山中湖明神山パノラマ台 山梨県山中湖村",
-    "official": "https://lake-yamanakako.com/location/10348",
-    "village": "https://www.vill.yamanakako.lg.jp/divinfolist/72",
-    "access": "平野交差点から小山町方面に入り、県道730号を三国峠方面へ約15分。満車の場合は三国峠駐車場か交流プラザきららの駐車場を起点に、徒歩ルートを選びます。",
-    "parking": "観光協会の案内では10分100円。普通車7台と車椅子利用者用1台のため、満車時は別の駐車場へ。",
-    "intro": "平野の浜で水面と同じ高さから景色を眺めた後は、パノラマ台から湖の輪郭を見下ろしてみましょう。秋はススキが前景になり、夕暮れは富士山と空の輪郭が際立ちます。",
-    "steps": [
-      "県道730号から案内に従い、指定の駐車スペースへ。",
-      "展望スペースで湖と富士山の位置を確かめる。",
-      "秋はススキを手前に入れ、湖と山の両方が入る横構図を試す。"
-    ],
-    "faq": [
-      [
-        "満車のときはどこへ？",
-        "三国峠駐車場または交流プラザきらら駐車場を検討します。県道上での駐停車は避けてください。"
-      ],
-      [
-        "夕景を撮るときは？",
-        "空の色が残る時間に湖と富士山を大きく入れます。帰路に備えて、暗くなる前に駐車場までの道を確認してください。"
-      ],
-      [
-        " 秋は何が見どころ？",
-        "斜面のススキです。展望スペースから手前の穂を入れると、高台らしい奥行きが出ます。"
-      ]
-    ]
-  }
-];
   return spots.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
 }
 
@@ -88,45 +12,72 @@ const map = new URL('https://www.google.com/maps/search/');
 map.searchParams.set('api', '1');
 map.searchParams.set('query', spot.location);
 if (spot.id) map.searchParams.set('query_place_id', spot.id);
+const related = spots.filter((guide) => guide.area === spot.area && guide.slug !== spot.slug).slice(0, 3);
+const attraction = {
+  '@type': 'TouristAttraction',
+  '@id': new URL('#attraction', Astro.url).href,
+  name: spot.name,
+  description: spot.description,
+  address: { '@type': 'PostalAddress', streetAddress: spot.address, addressCountry: 'JP' },
+  hasMap: map.href,
+  image: new URL(spot.image, Astro.url).href,
+  url: Astro.url.href,
+};
 ---
 
-<BaseLayout title={spot.name + 'のアクセス・撮影ガイド｜平野の浜'} description={spot.description}>
+<BaseLayout title={spot.name + 'のアクセス・撮影ガイド｜平野の浜'} description={spot.description} pageType="article" image={spot.image} attraction={attraction}>
   <header class="site-shell py-16 sm:py-24">
     <a href="/nearby/" class="text-sm font-bold underline">周辺案内へ戻る</a>
     <h1 class="mt-6 mincho text-4xl sm:text-6xl">{spot.name}</h1>
     <p class="mt-5 text-lake-700">{spot.lead}</p>
+    {spot.rating && <p class="mt-4">{spot.ratingSource ?? 'Google マップ'} {spot.rating}</p>}
     <a class="mt-5 inline-block underline" href={map.href}>Google マップで場所を見る</a>
     <figure class="mt-8">
-      <img class="w-full max-w-4xl" src={spot.image} alt={spot.alt} width="1280" height={spot.slug === 'panorama-dai' ? 496 : 853} referrerpolicy="no-referrer" />
+      <img class="w-full max-w-4xl" src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} referrerpolicy="no-referrer" />
       <figcaption class="mt-2 text-sm text-lake-600">
-        <a class="underline" href={spot.photo}>写真：{spot.credit} / Wikimedia Commons</a>
+        <a class="underline" href={spot.photo}>写真：{spot.credit}</a>
         {spot.license && <a class="ml-3 underline" href={spot.license}>ライセンス</a>}
       </figcaption>
     </figure>
   </header>
-  <section class="bg-white/55 py-14">
+  <section class="bg-white/55 py-14" aria-labelledby="about-attraction">
     <div class="site-shell">
+      <h2 class="mincho text-3xl sm:text-4xl" id="about-attraction">{spot.name}について</h2>
+      <p class="mt-5 leading-8">管理・運営または現地案内の窓口は、<a class="underline" href={spot.managerUrl}>{spot.manager}</a>です。</p>
+      <p class="mt-3 max-w-3xl leading-8">{spot.history}</p>
+    </div>
+  </section>
+  <section class="site-shell py-14">
+    <div>
       <SectionIntro eyebrow="VISIT" title="基本情報とアクセス" />
       <dl class="max-w-3xl divide-y hairline">
         <div class="py-3"><dt class="font-bold">所在地</dt><dd>{spot.address}</dd></div>
-        <div class="py-3"><dt class="font-bold">現地案内・管理窓口</dt><dd><a class="underline" href={spot.village}>山中湖村</a></dd></div>
         <div class="py-3"><dt class="font-bold">アクセス</dt><dd>{spot.access}</dd></div>
-        <div class="py-3"><dt class="font-bold">駐車場</dt><dd>{spot.parking}</dd></div>
+        {spot.parking && <div class="py-3"><dt class="font-bold">駐車場</dt><dd>{spot.parking}</dd></div>}
+        {spot.hours && <div class="py-3"><dt class="font-bold">利用時間</dt><dd>{spot.hours}</dd></div>}
+        {spot.fee && <div class="py-3"><dt class="font-bold">料金</dt><dd>{spot.fee}</dd></div>}
       </dl>
-      <a class="mt-4 inline-block underline" href={spot.official}>山中湖観光協会の施設案内</a>
+      <a class="mt-4 inline-block underline" href={spot.official}>公式の施設案内</a>
     </div>
   </section>
   <section class="site-shell py-14">
     <SectionIntro eyebrow="WALK" title="見どころと巡り方" />
-    <p class="max-w-3xl leading-8">{spot.intro}</p>
+    {spot.intro && <p class="max-w-3xl leading-8">{spot.intro}</p>}
     <ol class="mt-6 list-decimal space-y-3 pl-6">{spot.steps.map((step) => <li>{step}</li>)}</ol>
+    <h2 class="mt-10 mincho text-2xl">撮影するなら</h2>
+    <p class="mt-3 max-w-3xl leading-8">{spot.view}</p>
+    {spot.notice && <p class="mt-3 max-w-3xl leading-8">{spot.notice}</p>}
     <h2 class="mt-12 mincho text-3xl">評価・口コミ</h2>
-    {spot.rating && <p class="mt-4">Google マップ {spot.rating}</p>}
+    {spot.rating && <p class="mt-4"><a class="underline" href={spot.ratingUrl ?? map.href}>{spot.ratingSource ?? 'Google マップ'}</a> {spot.rating}</p>}
     <a class="mt-3 inline-block underline" href={map.href}>Google マップで口コミを読む</a>
     <h2 class="mt-12 mincho text-3xl">よくある質問</h2>
     <dl class="mt-6 max-w-3xl space-y-5">
       {spot.faq.map(([q, a]) => <div><dt class="font-bold">{q}</dt><dd class="mt-2 leading-7">{a}</dd></div>)}
     </dl>
+    <h2 class="mt-12 mincho text-2xl">{spot.area}であわせて訪ねる場所</h2>
+    <ul class="mt-4 space-y-2">
+      {related.map((guide) => <li><a class="underline" href={`/nearby/${guide.slug}/`}>{guide.name}</a></li>)}
+    </ul>
     <a class="mt-10 inline-block underline" href="/nearby/">山中湖のほかの周辺スポットを見る</a>
   </section>
 </BaseLayout>
