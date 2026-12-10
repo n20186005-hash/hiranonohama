@@ -4,6 +4,11 @@ import PageHero from '@/components/PageHero.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
 import Notice from '@/components/Notice.astro';
 import { nearbySpots } from '@/data/content';
+
+const detailLinks: Partial<Record<string, string>> = {
+  '明神山パノラマ台': '/nearby/panorama-dai/',
+  '長池親水公園': '/nearby/nagaike-water-park/',
+};
 ---
 
 <BaseLayout title="平野の浜周辺の観光スポット｜山中湖おすすめガイド" description="平野の浜から足を延ばせる山中湖交流プラザきらら、パノラマ台、平野天満宮、石割の湯、長池親水公園の周遊案内と半日コースを紹介します。">
@@ -19,6 +24,7 @@ import { nearbySpots } from '@/data/content';
             <span class="text-xs font-bold tracking-[0.16em] text-dawn-600">{spot.type}</span>
             <h2 class="mt-2 mincho text-2xl sm:text-3xl">{spot.name}</h2>
             <p class="mt-4 max-w-2xl text-sm leading-8 text-lake-700">{spot.description}</p>
+            {detailLinks[spot.name] && <a class="mt-4 inline-block text-sm font-bold underline" href={detailLinks[spot.name]}>{spot.name}の詳しい案内</a>}
           </div>
           <p class="text-sm leading-7 text-lake-600 md:border-l md:pl-6 hairline">{spot.time}</p>
         </article>
