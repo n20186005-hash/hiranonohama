@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/components/BaseLayout.astro';
-import SectionIntro from '@/components/SectionIntro.astro';
 import { nearbyGuides as spots } from '@/data/nearby-guides';
 
 export function getStaticPaths() {
@@ -12,6 +11,7 @@ const map = new URL('https://www.google.com/maps/search/');
 map.searchParams.set('api', '1');
 map.searchParams.set('query', spot.location);
 if (spot.id) map.searchParams.set('query_place_id', spot.id);
+const visitorInfo = spot.visitorInfo ?? spot.official;
 const related = spots.filter((guide) => guide.area === spot.area && guide.slug !== spot.slug).slice(0, 3);
 const attraction = {
   '@type': 'TouristAttraction',
@@ -31,6 +31,7 @@ const attraction = {
     <h1 class="mt-6 mincho text-4xl sm:text-6xl">{spot.name}</h1>
     <p class="mt-5 text-lake-700">{spot.lead}</p>
     {spot.rating && <p class="mt-4">{spot.ratingSource ?? 'Google マップ'} {spot.rating}</p>}
+    {spot.hours && <p class="mt-3 max-w-3xl text-sm leading-7 text-lake-700">{spot.hours}</p>}
     <a class="mt-5 inline-block underline" href={map.href}>Google マップで場所を見る</a>
     <figure class="mt-8">
       <img class="w-full max-w-4xl" src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} referrerpolicy="no-referrer" />
@@ -47,33 +48,58 @@ const attraction = {
       <p class="mt-3 max-w-3xl leading-8">{spot.history}</p>
     </div>
   </section>
-  <section class="site-shell py-14">
-    <div>
-      <SectionIntro eyebrow="VISIT" title="基本情報とアクセス" />
-      <dl class="max-w-3xl divide-y hairline">
-        <div class="py-3"><dt class="font-bold">所在地</dt><dd>{spot.address}</dd></div>
-        <div class="py-3"><dt class="font-bold">アクセス</dt><dd>{spot.access}</dd></div>
-        {spot.parking && <div class="py-3"><dt class="font-bold">駐車場</dt><dd>{spot.parking}</dd></div>}
-        {spot.hours && <div class="py-3"><dt class="font-bold">利用時間</dt><dd>{spot.hours}</dd></div>}
-        {spot.fee && <div class="py-3"><dt class="font-bold">料金</dt><dd>{spot.fee}</dd></div>}
+  <section class="site-shell py-14" aria-labelledby="plan-visit">
+    <h2 class="mincho text-3xl sm:text-4xl" id="plan-visit">散策の計画を立てる</h2>
+    {spot.intro && <p class="mt-4 max-w-3xl leading-8">{spot.intro}</p>}
+    <p class="mt-4 max-w-3xl leading-8">{spot.visit}</p>
+    <div class="mt-8 max-w-3xl bg-white/55 p-6 sm:p-8">
+      <h3 class="mincho text-2xl">基本情報</h3>
+      <dl class="mt-4 divide-y hairline">
+        <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr]"><dt class="font-bold">所在地</dt><dd>{spot.address}</dd></div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr]"><dt class="font-bold">エリア</dt><dd>{spot.area}</dd></div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr]"><dt class="font-bold">管理・案内</dt><dd><a class="underline" href={spot.managerUrl}>{spot.manager}</a></dd></div>
+        {spot.parking && <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr]"><dt class="font-bold">駐車場</dt><dd>{spot.parking}</dd></div>}
       </dl>
-      <a class="mt-4 inline-block underline" href={spot.official}>公式の施設案内</a>
+    </div>
+    <div class="mt-8 grid max-w-5xl gap-6 sm:grid-cols-2">
+      <section aria-labelledby="visit-hours" class="editorial-card p-6">
+        <h3 class="mincho text-xl" id="visit-hours">開館・利用時間</h3>
+        <p class="mt-3 leading-7">{spot.hours}</p>
+      </section>
+      <section aria-labelledby="visit-fees" class="editorial-card p-6">
+        <h3 class="mincho text-xl" id="visit-fees">入場料・利用料金</h3>
+        <p class="mt-3 leading-7">{spot.fee}</p>
+      </section>
+    </div>
+    <a class="mt-4 inline-block underline" href={visitorInfo}>営業日・料金の詳細を見る</a>
+    {visitorInfo !== spot.official && <a class="ml-4 mt-4 inline-block underline" href={spot.official}>公式の施設案内</a>}
+    <h3 class="mt-8 mincho text-2xl">行き方と入口</h3>
+    <p class="mt-3 max-w-3xl leading-8">{spot.access}</p>
+  </section>
+  <section class="bg-white/55 py-14" aria-labelledby="walk-route">
+    <div class="site-shell">
+      <h2 class="mincho text-3xl sm:text-4xl" id="walk-route">見どころをつなぐ順路</h2>
+      <ol class="mt-6 max-w-3xl list-decimal space-y-3 pl-6">{spot.steps.map((step) => <li class="leading-7">{step}</li>)}</ol>
+      {spot.notice && <div class="mt-8 max-w-3xl"><h3 class="mincho text-2xl">見学時の注意</h3><p class="mt-3 leading-8">{spot.notice}</p></div>}
+      <h3 class="mt-8 mincho text-2xl">撮影するなら</h3>
+      <p class="mt-3 max-w-3xl leading-8">{spot.view}</p>
+      <h3 class="mt-8 mincho text-2xl">宿泊エリアの選び方</h3>
+      <p class="mt-3 max-w-3xl leading-8">{spot.stay}</p>
     </div>
   </section>
-  <section class="site-shell py-14">
-    <SectionIntro eyebrow="WALK" title="見どころと巡り方" />
-    {spot.intro && <p class="max-w-3xl leading-8">{spot.intro}</p>}
-    <ol class="mt-6 list-decimal space-y-3 pl-6">{spot.steps.map((step) => <li>{step}</li>)}</ol>
-    <h2 class="mt-10 mincho text-2xl">撮影するなら</h2>
-    <p class="mt-3 max-w-3xl leading-8">{spot.view}</p>
-    {spot.notice && <p class="mt-3 max-w-3xl leading-8">{spot.notice}</p>}
+  <section class="site-shell py-14" aria-labelledby="visit-faq">
+    <h2 class="mincho text-3xl" id="visit-faq">よくある質問</h2>
+    <dl class="mt-6 max-w-3xl divide-y hairline border-y">
+      {spot.faq.map(([q, a]) => <div class="py-4"><dt class="font-bold">{q}</dt><dd class="mt-2 leading-7">{a}</dd></div>)}
+    </dl>
     <h2 class="mt-12 mincho text-3xl">評価・口コミ</h2>
     {spot.rating && <p class="mt-4"><a class="underline" href={spot.ratingUrl ?? map.href}>{spot.ratingSource ?? 'Google マップ'}</a> {spot.rating}</p>}
     <a class="mt-3 inline-block underline" href={map.href}>Google マップで口コミを読む</a>
-    <h2 class="mt-12 mincho text-3xl">よくある質問</h2>
-    <dl class="mt-6 max-w-3xl space-y-5">
-      {spot.faq.map(([q, a]) => <div><dt class="font-bold">{q}</dt><dd class="mt-2 leading-7">{a}</dd></div>)}
-    </dl>
+    <div class="mt-12 max-w-3xl editorial-card p-6" aria-labelledby="visit-directions">
+      <h2 class="mincho text-2xl" id="visit-directions">地図とナビ</h2>
+      <p class="mt-3 leading-7">{spot.address}</p>
+      <a class="mt-4 inline-block underline" href={map.href}>{spot.name}を Google マップで開く</a>
+    </div>
     <h2 class="mt-12 mincho text-2xl">{spot.area}であわせて訪ねる場所</h2>
     <ul class="mt-4 space-y-2">
       {related.map((guide) => <li><a class="underline" href={`/nearby/${guide.slug}/`}>{guide.name}</a></li>)}

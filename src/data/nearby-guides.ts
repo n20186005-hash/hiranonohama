@@ -6,6 +6,9 @@ interface NearbyGuide {
   name: string;
   lead: string;
   history: string;
+  visit: string;
+  stay: string;
+  visitorInfo?: string;
   view: string;
   description: string;
   image: string;
