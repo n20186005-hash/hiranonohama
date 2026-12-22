@@ -250,6 +250,27 @@ a {
   background: #39474b;
 }
 
+.consent-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 1.25rem 0;
+  background: #f8f7f2;
+  color: #253034;
+  box-shadow: 0 -0.3rem 1.5rem rgba(18, 29, 33, 0.2);
+}
+.consent-panel[hidden] { display: none; }
+.consent-reject {
+  min-height: 3rem;
+  border: 1px solid #253034;
+  border-radius: 999px;
+  padding: 0.78rem 1.55rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
 .google-map-frame {
   display: block;
   width: 100%;

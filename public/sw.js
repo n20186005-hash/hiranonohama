@@ -1,4 +1,4 @@
-const CACHE = 'hiranonohama-v1';
+const CACHE = 'hiranonohama-v2';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {

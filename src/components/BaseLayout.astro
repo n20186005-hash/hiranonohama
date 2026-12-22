@@ -127,13 +127,6 @@ const structuredData = {
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.ga4Id}`}></script>
-    <script is:inline define:vars={{ ga4Id: siteConfig.ga4Id }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', ga4Id, { anonymize_ip: true });
-    </script>
   </head>
   <body>
     <a href="#main" class="skip-link">本文へ移動</a>
@@ -142,6 +135,76 @@ const structuredData = {
       <slot />
     </main>
     <Footer />
+
+    <section id="analytics-consent" class="consent-panel" aria-labelledby="consent-title" hidden>
+      <div class="site-shell">
+        <h2 id="consent-title" class="mincho text-lg">アクセス解析へのご協力</h2>
+        <p class="mt-2 text-sm leading-7">サイト改善のため、同意いただいた場合のみ Google Analytics を使用します。設定はいつでもフッターから変更できます。<a href="/privacy/" class="underline">詳しくはこちら</a></p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" id="analytics-accept" class="cta-button cta-button--dark">同意する</button>
+          <button type="button" id="analytics-reject" class="consent-reject">同意しない</button>
+        </div>
+        <p id="analytics-error" class="mt-2 text-sm" role="status" hidden>設定を保存できません。ブラウザの保存設定をご確認ください。</p>
+      </div>
+    </section>
+
+    <script is:inline define:vars={{ ga4Id: siteConfig.ga4Id }}>
+      (() => {
+        const key = 'hnh-analytics-consent';
+        const panel = document.getElementById('analytics-consent');
+        const error = document.getElementById('analytics-error');
+        const disableKey = 'ga-disable-' + ga4Id;
+        const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+        function clearAnalyticsCookies() {
+          const host = location.hostname.split('.');
+          const domains = [''];
+          for (let i = 0; i < host.length - 1; i++) domains.push('; domain=' + host.slice(i).join('.'));
+          const parts = location.pathname.split('/').filter(Boolean);
+          const paths = ['/'];
+          for (let i = 1; i <= parts.length; i++) paths.push('/' + parts.slice(0, i).join('/'));
+          document.cookie.split(';').forEach((entry) => {
+            const name = entry.trim().split('=')[0];
+            if (!/^_ga(?:_|$)/.test(name)) return;
+            domains.forEach((domain) => paths.forEach((path) => {
+              document.cookie = name + '=; Max-Age=0; path=' + path + domain + '; SameSite=Lax';
+            }));
+          });
+        }
+        function stop() { window[disableKey] = true; clearAnalyticsCookies(); }
+        const choice = read();
+        if (choice === 'yes') {
+          window[disableKey] = false;
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){ window.dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', ga4Id, { anonymize_ip: true });
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+          document.head.appendChild(script);
+        } else {
+          stop();
+          if (choice !== 'no') panel.hidden = false;
+        }
+        document.getElementById('analytics-settings').addEventListener('click', () => { panel.hidden = false; document.getElementById('analytics-accept').focus(); });
+        function choose(value) {
+          if (value === 'no') stop();
+          try {
+            localStorage.setItem(key, value);
+            if (read() !== value) throw new Error('storage unavailable');
+            location.reload();
+          } catch { error.hidden = false; }
+        }
+        document.getElementById('analytics-accept').addEventListener('click', () => choose('yes'));
+        document.getElementById('analytics-reject').addEventListener('click', () => choose('no'));
+        window.addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) {
+            if (read() !== 'yes') stop();
+            location.reload();
+          }
+        });
+      })();
+    </script>
 
     <script is:inline>
       if ('serviceWorker' in navigator) {
